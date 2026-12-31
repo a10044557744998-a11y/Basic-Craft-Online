@@ -5,6 +5,7 @@
 - 品牌：Basic Craft Online，缩写 **BCO**
 - 版本：1.0.0
 - 平台：Windows / Linux / macOS（同一套 CLI 与房间协议）
+- 安卓：Termux 里跑 `dist\bco-linux-arm64`（aarch64 ELF，无需 root），**暂无 APK**，见 `docs\安卓.md`
 
 ---
 
