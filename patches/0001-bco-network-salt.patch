@@ -1,0 +1,26 @@
+diff --git a/easytier-core/src/config/mod.rs b/easytier-core/src/config/mod.rs
+index 96d21a1..cb7a93d 100644
+--- a/easytier-core/src/config/mod.rs
++++ b/easytier-core/src/config/mod.rs
+@@ -260,8 +260,21 @@ struct NetworkIdentityWithOnlyDigest {
+     network_secret_digest: Option<NetworkSecretDigest>,
+ }
+ 
++/// BCO（Basic Craft Online）私有网络指纹盐。
++///
++/// EasyTier 判断"是不是同一个网络"靠的是
++/// `network_secret_digest = hash(network_name + network_secret)`。
++/// 这里把 BCO 的私有盐混进哈希输入，会让打补丁的引擎算出一套完全不同的指纹：
++/// 即使别人拿到一模一样的 network_name 和 network_secret，用原版 EasyTier
++/// （或任何其它基于 EasyTier 的 MC 联机工具，如 PCL CE Link、Terracotta）也连不上，
++/// 握手阶段就因 digest 不匹配被拒。反过来，BCO 节点也只认 BCO 节点。
++///
++/// 改这一行等于换掉整个 BCO 网络宇宙，改动前请确认所有 BCO 客户端一起升级。
++pub const BCO_NETWORK_SALT: &str = "BasicCraftOnline::bco-net-v1::9f2c1a7e4d6b8035";
++
+ fn generate_digest_from_str(str1: &str, str2: &str, digest: &mut [u8]) {
+     let mut hasher = DefaultHasher::new();
++    hasher.write(BCO_NETWORK_SALT.as_bytes());
+     hasher.write(str1.as_bytes());
+     hasher.write(str2.as_bytes());
+ 

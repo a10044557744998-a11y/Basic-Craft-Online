@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bco.Cli/Bco.Cli.csproj" />
+    <Project Path="src/Bco.Core/Bco.Core.csproj" />
+    <Project Path="src/Bco.LauncherSdk/Bco.LauncherSdk.csproj" />
+  </Folder>
+</Solution>

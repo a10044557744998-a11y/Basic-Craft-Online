@@ -1,0 +1,24 @@
+# 构建产物
+bin/
+obj/
+dist/
+
+# 引擎二进制（体积大，用 scripts/fetch-engine.ps1 下载）
+engine/*/
+engine/*.zip
+engine/*.zip.part
+
+# 运行期数据（房间会话、日志、机器标识）
+data/
+tests/.tmp/
+
+# 上游 EasyTier 源码（自己 clone；BCO 的隔离补丁另放在 patches/）
+vendor/
+
+# 杂项
+*.user
+*.suo
+.vs/
+.idea/
+Thumbs.db
+.DS_Store

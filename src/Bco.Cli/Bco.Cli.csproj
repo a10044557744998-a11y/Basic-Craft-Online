@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>bco</AssemblyName>
+    <RootNamespace>Bco.Cli</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 产品图标：BCO 菱形 + 草方块，由 assets/bco-icon-alpha.png 生成 7 帧 ico -->
+    <ApplicationIcon>..\..\assets\bco.ico</ApplicationIcon>
+    <Company>Basic Craft Online</Company>
+    <Product>Basic Craft Online · 青青联机</Product>
+    <AssemblyTitle>Basic Craft Online (BCO)</AssemblyTitle>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Bco.Core\Bco.Core.csproj" />
+  </ItemGroup>
+
+</Project>
