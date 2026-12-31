@@ -48,7 +48,7 @@ foreach ($rid in $targets) {
     $assetDst = Join-Path $outDir 'assets'
     New-Item -ItemType Directory -Force -Path $assetDst | Out-Null
     Copy-Item (Join-Path $root 'assets\bco.ico') $assetDst -Force
-    Copy-Item (Join-Path $root 'assets\bco-icon-alpha.png') $assetDst -Force
+    Copy-Item (Join-Path $root 'assets\bco-icon.png') $assetDst -Force
 
     Write-Output "  -> $outDir"
 }
