@@ -3,20 +3,12 @@
 一个独立于市面上所有 MC 联机工具的联机底座：**房间号即身份**，走端口映射不打虚拟网卡，**不要管理员权限**，并给启动器留了一套本地接口。
 
 - 品牌：Basic Craft Online，缩写 **BCO**
-- 位置：`F:\BCO`
 - 版本：1.0.0
 - 平台：Windows / Linux / macOS（同一套 CLI 与房间协议）
 
 ---
 
 ---
-
-## 0. 品牌与图标
-
-- 图标：青底菱形 + 草方块 + 块状字母 `BCO`，透明底版本 `assets\bco-icon-alpha.png`
-- `assets\bco.ico`（16/24/32/48/64/128/256 共 7 帧）已通过 `<ApplicationIcon>` 编译进 `bco.exe`，资源管理器/任务栏直接显示
-- 重新生成图标：`pwsh -File scripts\make-icon.ps1 -Png assets\bco-icon-alpha.png`
-- 发行包里也带一份 `assets\`，启动器做快捷方式时可直接取 `bco.ico`
 
 ## 1. 为什么不是"又套一层 EasyTier"
 
