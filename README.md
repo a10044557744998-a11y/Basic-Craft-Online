@@ -55,7 +55,7 @@ F:\BCO
 ├─ src\Bco.Cli\            bco 命令行 + 启动器 HTTP 接口
 ├─ src\Bco.LauncherSdk\    给启动器（BCL 等）用的 C# 客户端
 ├─ engine\<平台>\          EasyTier 引擎二进制（win-x64 / linux-x64 / osx-arm64）
-├─ assets\                 产品图标（bco.ico / bco-icon.png / bco-icon-alpha.png）
+├─ assets\                 产品图标（bco.ico / bco-icon.png）
 ├─ vendor\easytier\        EasyTier 源码分支 + patches\（BCO 隔离补丁）
 ├─ tests\                  端到端烟雾测试（房间号→隧道→端口映射）
 ├─ scripts\                fetch-engine.ps1 / build.ps1
@@ -96,6 +96,8 @@ Console.WriteLine(status.RoomDisplay);                // 12345 67890，念给朋
 - 一台机器只跑一个 BCO 客户端（`data\machine.id` 唯一）。要同机多实例（比如自测），给每个实例设不同的 `BCO_HOME`。
 - `public.easytier.cn` 已经**下线**（官方不再提供公共节点），所以 BCO 默认中继列表为空，不把命运挂在别人的免费节点上。
 - Windows 首次运行可能弹防火墙提示，需要放行 `easytier-core.exe`（BCO 客户端是主动外连 + 监听 12010 段）。
+- **Linux 上要自己补可执行位**：压缩包不保留 `+x`，解压后先 `chmod +x bco engine/linux-x64/easytier-core engine/linux-x64/easytier-cli`，否则会报权限不足。
+- Linux 引擎包如果没随包给出，用 `pwsh -File scripts/fetch-linux-engine.ps1`（带断点续传，GitHub 断连也能一轮轮累加）。
 
 
 
