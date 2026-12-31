@@ -12,7 +12,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
 
 $targets = @('win-x64')
-if ($AllPlatforms) { $targets = @('win-x64', 'linux-x64', 'osx-arm64') }
+if ($AllPlatforms) { $targets = @('win-x64', 'linux-x64', 'linux-arm64', 'osx-arm64') }
 
 Write-Output '== 1. 编译 =='
 dotnet build (Join-Path $root 'BCO.slnx') -c $Configuration --nologo
@@ -51,6 +51,22 @@ foreach ($rid in $targets) {
     Copy-Item (Join-Path $root 'assets\bco-icon.png') $assetDst -Force
 
     Write-Output "  -> $outDir"
+}
+
+# Linux/安卓 ARM 版额外带上一键启动脚本（Termux 用）
+$armDir = Join-Path $dist 'bco-linux-arm64'
+if (Test-Path $armDir) {
+    $sh = @'
+#!/data/data/com.termux/files/usr/bin/bash
+# BCO 安卓/Termux 启动：先 chmod +x ./run-android.sh
+cd "$(dirname "$0")" || exit 1
+chmod +x bco engine/linux-arm64/easytier-core engine/linux-arm64/easytier-cli 2>/dev/null
+command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock
+./bco doctor
+echo "---- ./bco host --mc-port 25565   或   ./bco join 房间号 ----"
+exec bash
+'@
+    Set-Content (Join-Path $armDir 'run-android.sh') -Value $sh -Encoding UTF8 -NoNewline
 }
 
 Write-Output '== 3. 完成 =='
